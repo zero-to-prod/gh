@@ -2,10 +2,10 @@
 
 set -eu
 
-# Usage: curl -fsSL https://raw.githubusercontent.com/{{SOURCE_REPO}}/main/install.sh | bash
+# Usage: curl -fsSL https://raw.githubusercontent.com/zero-to-prod/gh/main/install.sh | bash
 
-DOCKER_IMAGE="{{DOCKER_IMAGE_NAME}}:latest"
-CONFIG_DIR="${HOME}/.config/{{CONFIG_DIR_NAME}}"
+DOCKER_IMAGE="zero-to-prod/gh:latest"
+CONFIG_DIR="${HOME}/.config/gh"
 
 RED='\033[0;31m'
 GREEN='\033[0;32m'
@@ -40,26 +40,26 @@ echo "Next steps:"
 echo ""
 
 # Conditional authentication steps
-if [ "{{AUTH_REQUIRED}}" = "true" ]; then
+if [ "true" = "true" ]; then
     echo "1. Authenticate:"
     echo ""
     echo "   Then run:"
-    echo -e "   ${GREEN}docker run -it --rm -v ~/.config/{{CONFIG_DIR_NAME}}:/root/.config/{{CONFIG_DIR_NAME}} ${DOCKER_IMAGE} {{AUTH_COMMAND}}${NC}"
+    echo -e "   ${GREEN}docker run -it --rm -v ~/.config/gh:/root/.config/gh ${DOCKER_IMAGE} auth login${NC}"
     echo ""
     echo "2. Run an example command (in a git repository):"
 else
     echo "1. Run an example command (in a git repository):"
 fi
 
-echo -e "   ${GREEN}docker run --rm -v ~/.config/{{CONFIG_DIR_NAME}}:/root/.config/{{CONFIG_DIR_NAME}} -v \$(pwd):/workspace -w /workspace ${DOCKER_IMAGE} {{EXAMPLE_COMMAND}}${NC}"
+echo -e "   ${GREEN}docker run --rm -v ~/.config/gh:/root/.config/gh -v \$(pwd):/workspace -w /workspace ${DOCKER_IMAGE} repo list${NC}"
 echo ""
 echo "Documentation:"
-echo "   - Source: https://github.com/{{SOURCE_REPO}}"
-echo "   - Official Docs: {{DOCS_URL}}"
+echo "   - Source: https://github.com/zero-to-prod/gh"
+echo "   - Official Docs: https://cli.github.com/manual/"
 echo ""
 echo "Alias for convenience (recommended):"
-echo -e "   ${GREEN}alias {{CLI_TOOL_NAME}}='docker run --rm -v ~/.config/{{CONFIG_DIR_NAME}}:/root/.config/{{CONFIG_DIR_NAME}} -v \$(pwd):/workspace -w /workspace ${DOCKER_IMAGE}'${NC}"
+echo -e "   ${GREEN}alias gh='docker run --rm -v ~/.config/gh:/root/.config/gh -v \$(pwd):/workspace -w /workspace ${DOCKER_IMAGE}'${NC}"
 echo ""
 echo "Note: The alias omits -it flags to work in both interactive and non-interactive contexts."
-echo "      For interactive commands like '{{AUTH_COMMAND}}', add -it manually to the docker run command."
+echo "      For interactive commands like 'auth login', add -it manually to the docker run command."
 echo ""

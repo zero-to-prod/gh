@@ -1,0 +1,9 @@
+services:
+  gh:
+    build: .
+    volumes:
+      - ~/.config/gh:/root/.config/gh
+      - .:/workspace
+    working_dir: /workspace
+    entrypoint: ["gh"]
+    command: ["--help"]
