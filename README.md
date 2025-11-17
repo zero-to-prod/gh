@@ -1,7 +1,7 @@
 # GH - GitHub CLI Docker Wrapper
 
-[![Docker Pulls](https://img.shields.io/docker/pulls/zero-to-prod/gh?style=flat-square&logo=docker)](https://hub.docker.com/r/zero-to-prod/gh)
-[![Docker Image Size](https://img.shields.io/docker/image-size/zero-to-prod/gh/latest?style=flat-square&logo=docker)](https://hub.docker.com/r/zero-to-prod/gh)
+[![Docker Pulls](https://img.shields.io/docker/pulls/davidsmith3/gh?style=flat-square&logo=docker)](https://hub.docker.com/r/davidsmith3/gh)
+[![Docker Image Size](https://img.shields.io/docker/image-size/davidsmith3/gh/latest?style=flat-square&logo=docker)](https://hub.docker.com/r/davidsmith3/gh)
 [![GitHub License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](./LICENSE.md)
 [![GitHub Release](https://img.shields.io/github/v/release/zero-to-prod/gh?style=flat-square)](https://github.com/zero-to-prod/gh/releases)
 
