@@ -4,7 +4,7 @@ set -eu
 
 # Usage: curl -fsSL https://raw.githubusercontent.com/zero-to-prod/gh/main/install.sh | bash
 
-DOCKER_IMAGE="zero-to-prod/gh:latest"
+DOCKER_IMAGE="davidsmith3/gh:latest"
 CONFIG_DIR="${HOME}/.config/gh"
 
 RED='\033[0;31m'
@@ -54,7 +54,7 @@ fi
 echo -e "   ${GREEN}docker run --rm -v ~/.config/gh:/root/.config/gh -v \$(pwd):/workspace -w /workspace ${DOCKER_IMAGE} repo list${NC}"
 echo ""
 echo "Documentation:"
-echo "   - Source: https://github.com/zero-to-prod/gh"
+echo "   - Source: https://github.com/davidsmith3/gh"
 echo "   - Official Docs: https://cli.github.com/manual/"
 echo ""
 echo "Alias for convenience (recommended):"
